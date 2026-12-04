@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>STUDIO VIP ESMALTERIA - Agendamento Online</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script id="AGENDA_DATA_STORE" type="application/json">{"store":{"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Sábado","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":""},"services":[{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}],"staff":[{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}]}</script>
+  <script id="AGENDA_DATA_STORE" type="application/json">{"store":{"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Segunda","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":"","scheduleText":"Todos os dias 24Horas;"},"services":[{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}],"staff":[{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}]}</script>
   <style>
     .store-banner-name {
       color: var(--title-color, #ffffff);
@@ -19,7 +19,7 @@
       .text-white:not(.store-banner-name) { color: #0f172a !important; }
       .store-banner-name { color: var(--title-color-light, #0f172a) !important; text-shadow: none !important; }
       .text-slate-100 { color: #0f172a !important; }
-      .text-slate-400 { color: #47569 !important; }
+      .text-slate-400 { color: #475569 !important; }
       .status-open-badge { color: #047857 !important; }
       .status-open-dot { background-color: #059669 !important; }
       .status-closed-badge { color: #b91c1c !important; }
@@ -64,9 +64,9 @@
 
     <section class="mt-2 px-4 sm:px-6 py-2.5 border-b border-[#1e293b] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div class="flex items-center gap-2 flex-wrap">
-        <span>📅 <strong id="client-days">Segunda a Sábado</strong></span>
+        <span>📅 <strong id="client-days">Todos os dias 24Horas;</strong></span>
         <span>•</span>
-        <span>⏰ <strong id="client-hours">00:00 às 23:00</strong></span>
+        <span>⏰ <strong id="client-hours"></strong></span>
       </div>
       <div class="flex items-center gap-3">
         <a id="client-address-link" href="https://www.google.com/maps/search/?api=1&query=Av.%20Paulista%2C%201000%20-%20Sala%2042%2C%20Bela%20Vista" target="_blank" class="schedule-info-address text-slate-300 hover:text-sky-400 underline truncate">
@@ -90,7 +90,7 @@
 
     <footer class="py-4 px-4 text-center mt-auto border-t border-[#1e293b]/40">
       <a href="https://technocybber.vercel.app/" target="_blank" class="text-[11px] font-bold text-slate-400 hover:text-slate-200">
-        Desenvolvido por <span class="text-slate-300">https://technocybber.vercel.app/</span>
+        Desenvolvido por<br><span class="text-slate-300">https://technocybber.vercel.app/</span>
       </a>
     </footer>
   </div>
@@ -124,7 +124,7 @@
       </div>
 
       <div class="flex gap-2 my-3 border-b border-[#1e293b] pb-2 text-xs font-bold overflow-x-auto">
-        <button id="admin-tab-btn-items" onclick="switchClientAdminTab('items')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white">💅 Procedimentos</button>
+        <button id="admin-tab-btn-items" onclick="switchClientAdminTab('items')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white">✂️ Procedimentos</button>
         <button id="admin-tab-btn-sales" onclick="switchClientAdminTab('sales')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 flex items-center gap-1.5">
           <span>📊 Faturamento</span>
           <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">✓ Ativo</span>
@@ -227,7 +227,7 @@
   </div>
 
   <script>
-    let store = {"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Sábado","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":""};
+    let store = {"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Segunda","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":"","scheduleText":"Todos os dias 24Horas;"};
     let services = [{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}];
     let staff = [{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}];
     let bookingHistory = [];
@@ -335,13 +335,67 @@
       return rangesFound === 0;
     }
 
+    function isBrazilNationalHoliday(date) {
+      const year=date.getFullYear(),month=date.getMonth()+1,day=date.getDate();
+      if(['1-1','4-21','5-1','9-7','10-12','11-2','11-15','11-20','12-25'].includes(month+'-'+day)) return true;
+      const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),em=Math.floor((h+l-7*m+114)/31),ed=((h+l-7*m+114)%31)+1,goodFriday=new Date(year,em-1,ed-2);
+      return month===goodFriday.getMonth()+1 && day===goodFriday.getDate();
+    }
     function isStoreOpen(days, hours) {
       const now = new Date();
-      return isDayOpen(days, now.getDay()) && isTimeOpen(hours, now.getHours() * 60 + now.getMinutes());
+      const schedule = String((typeof store !== 'undefined' && store.scheduleText != null) ? store.scheduleText : '').trim();
+      if (typeof store !== 'undefined' && Object.prototype.hasOwnProperty.call(store, 'scheduleText')) {
+        if (!schedule) return false;
+        const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        const dayNumber = token => {
+          const t=token.slice(0,3);
+          return ({dom:0,seg:1,ter:2,qua:3,qui:4,sex:5,sab:6})[t] ?? -1;
+        };
+        const appliesByDay = (dayText, date) => {
+          if (/todos os dias|diariamente|sempre/.test(dayText)) return true;
+          const matches=[...dayText.matchAll(/\b(dom(?:ingo)?|seg(?:unda)?|ter(?:ca)?|qua(?:rta)?|qui(?:nta)?|sex(?:ta)?|sab(?:ado)?)/g)];
+          if (!matches.length) return false;
+          for (let i=0;i<matches.length;i++) {
+            const current=dayNumber(matches[i][1]);
+            if (current===date.getDay()) return true;
+            if (i+1<matches.length) {
+              const between=dayText.slice(matches[i].index+matches[i][0].length,matches[i+1].index);
+              if (/^\s*(?:a|ao|ate|-)\s*$/.test(between)) {
+                const end=dayNumber(matches[i+1][1]);
+                for(let d=current,guard=0;guard<7;d=(d+1)%7,guard++) { if(d===date.getDay()) return true; if(d===end) break; }
+              }
+            }
+          }
+          return false;
+        };
+        const minutesNow=now.getHours()*60+now.getMinutes();
+        return schedule.split(/[;\r\n]+/).some(rule => {
+          const normalized=normalize(rule.trim());
+          if (!normalized) return false;
+          const timeAt=normalized.search(/\bdas\s+/);
+          const dayText=(timeAt>=0?normalized.slice(0,timeAt):normalized).trim();
+          const hoursText=timeAt>=0?normalized.slice(timeAt).replace(/^\bdas\s+/,'').trim():'';
+          const holiday=/\bferiados?\b/.test(dayText) && isBrazilNationalHoliday(now);
+          if (!appliesByDay(dayText.replace(/\s+e\s+/g,','),now) && !holiday) return false;
+          const allDay=/24\s*horas|dia todo/.test(dayText);
+          if (!hoursText) return allDay;
+          const times=[...hoursText.matchAll(/(\d{1,2})(?::(\d{2}))?\s*(?:as|ate|a|-)\s*(\d{1,2})(?::(\d{2}))?/g)];
+          if (!times.length) return allDay;
+          return times.some(t=>{
+            const start=Number(t[1])*60+Number(t[2]||0);
+            let end=Number(t[3])*60+Number(t[4]||0);
+            if(end===0 && start>0) end=1440;
+            if(start===end) return true;
+            if(end>start) return minutesNow>=start && minutesNow<end;
+            return minutesNow>=start || minutesNow<end;
+          });
+        });
+      }
+      return isDayOpen(days || '',now.getDay()) && isTimeOpen(hours || '',now.getHours()*60+now.getMinutes());
     }
 
     function updateClientStoreStatusBadge() {
-      const isOpen = isStoreOpen(store.days, store.hours);
+      const isOpen = isStoreOpen(store.scheduleText || store.days, store.hours);
       const badge = document.getElementById('client-status-badge');
       const dot = document.getElementById('client-status-dot');
       const text = document.getElementById('client-status-text');
@@ -364,7 +418,7 @@
       if (!c) return;
       const q = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
       const staffSel = document.getElementById('staff-client-filter')?.value || 'ALL';
-      const storeIsOpen = isStoreOpen(store.days, store.hours);
+      const storeIsOpen = isStoreOpen(store.scheduleText || store.days, store.hours);
 
       const filtered = services.filter(s => {
         const matchesQuery = !q || s.name.toLowerCase().includes(q);
@@ -389,7 +443,7 @@
         return `
           <div class="bg-[#090d16] border border-[#1e293b] rounded-2xl p-3 flex gap-3 items-center ${isBlocked ? 'opacity-60' : ''}">
             <div class="relative shrink-0">
-              <img src="${s.image}" class="w-16 h-16 rounded-xl object-cover bg-slate-900 border border-slate-800" onerror="this.src='https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=120&fit=crop'">
+              <img src="${s.image}" class="w-16 h-16 rounded-xl object-cover bg-slate-900 border border-slate-800" onerror="this.src='https://images.unsplash.com/photo-1560066984-138dadb4c035?w=120&fit=crop'">
               ${!storeIsOpen ? '<span class="absolute inset-0 bg-black/80 flex items-center justify-center text-[8px] font-black text-rose-400 rounded-xl">FECHADO</span>' : ''}
             </div>
             <div class="flex-1 min-w-0">
@@ -408,7 +462,7 @@
     }
 
     function openBookingModal(id) {
-      if (!isStoreOpen(store.days, store.hours)) {
+      if (!isStoreOpen(store.scheduleText || store.days, store.hours)) {
         alert('O estabelecimento está fechado no momento.');
         return;
       }
@@ -553,7 +607,7 @@
       saveClientState();
 
       const num = (store.whatsapp || '').replace(/\D/g, '');
-      const msg = '*NOVO AGENDAMENTO - ' + store.name + '*\n\n💅 *SERVIÇO:* ' + selectedService.name + '\n👤 *PROFISSIONAL:* ' + (selectedService.professional || 'Geral') + '\n📅 *DATA:* ' + date.split('-').reverse().join('/') + '\n⏰ *HORÁRIO:* ' + selectedTime + '\n👤 *CLIENTE:* ' + name + ' (' + phone + ')';
+      const msg = '*NOVO AGENDAMENTO - ' + store.name + '*\n\n✂️ *SERVIÇO:* ' + selectedService.name + '\n👤 *PROFISSIONAL:* ' + (selectedService.professional || 'Geral') + '\n📅 *DATA:* ' + date.split('-').reverse().join('/') + '\n⏰ *HORÁRIO:* ' + selectedTime + '\n👤 *CLIENTE:* ' + name + ' (' + phone + ')';
       window.open('https://wa.me/' + (num.startsWith('55') ? num : '55' + num) + '?text=' + encodeURIComponent(msg), '_blank');
       closeBookingModal();
     }
