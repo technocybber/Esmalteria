@@ -230,6 +230,25 @@
     let store = {"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Sábado","hours":"08:00 às 00:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":"","scheduleText":"Todos os dias 24Horas;"};
     let services = [{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}];
     let staff = [{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}];
+    const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz6NyriHqNGGM86rZUH-V9_LUUea6ei8yRnn95dA25cN5qLQLqk1f_jpTr56xDB62Q/exec';
+    const SHEET_HEADERS13 = ['Data/Hora','Nº Pedido','Cliente','Telefone','Tipo','Endereço/Retirada','Item','Qtd','Valor Unit.','Subtotal Item','Taxa Entrega','Total','Pagamento / Situação'];
+    function sendBookingSaleToSheet(booking) {
+      if (!SHEET_WEBHOOK_URL || SHEET_WEBHOOK_URL === 'CONFIGURAR_URL_APPS_SCRIPT') return;
+      const stamp = new Date();
+      const pad = value => String(value).padStart(2, '0');
+      const timestamp = pad(stamp.getDate()) + '/' + pad(stamp.getMonth() + 1) + '/' + stamp.getFullYear() + ' ' + pad(stamp.getHours()) + ':' + pad(stamp.getMinutes()) + ':' + pad(stamp.getSeconds());
+      const bookingDate = String(booking.date || '').split('-').reverse().join('/');
+      const location = bookingDate + (booking.time ? ' ' + booking.time : '') + (booking.professional ? ' · ' + booking.professional : '');
+      const money = value => 'R$ ' + Number(value || 0).toFixed(2).replace('.', ',');
+      const price = Number(booking.price) || 0;
+      const row = [timestamp, booking.id || '', booking.customer || '', booking.phone || '', 'Agendamento online', location, booking.service || '', '1', money(price), money(price), 'R$ 0,00', money(price), 'Solicitação enviada via WhatsApp; pagamento não confirmado'];
+      try {
+        fetch(SHEET_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ aba: (store.name || 'Estabelecimento') + ' Vendas', cabecalho: SHEET_HEADERS13, linhas: [row] }) })
+          .catch(error => console.error('Falha ao sincronizar agendamento com a planilha:', error));
+      } catch (error) {
+        console.error('Falha ao sincronizar agendamento com a planilha:', error);
+      }
+    }
     let bookingHistory = [];
     let selectedService = null;
     let selectedTime = null;
@@ -593,22 +612,25 @@
       const name = document.getElementById('booking-name').value.trim() || 'Cliente';
       const phone = document.getElementById('booking-phone').value.trim();
       const date = document.getElementById('booking-date').value;
-
-      bookingHistory.push({
+      const booking = {
         id: 'bk_' + Date.now(),
         date: date,
         time: selectedTime,
         professional: selectedService.professional || 'Geral',
         customer: name,
+        phone: phone,
         service: selectedService.name,
         price: Number(selectedService.price) || 0,
-        status: 'confirmado'
-      });
+        status: 'solicitado'
+      };
+      bookingHistory.push(booking);
       saveClientState();
+      sendBookingSaleToSheet(booking);
 
-      const num = (store.whatsapp || '').replace(/\D/g, '');
-      const msg = '*NOVO AGENDAMENTO - ' + store.name + '*\n\n✂️ *SERVIÇO:* ' + selectedService.name + '\n👤 *PROFISSIONAL:* ' + (selectedService.professional || 'Geral') + '\n📅 *DATA:* ' + date.split('-').reverse().join('/') + '\n⏰ *HORÁRIO:* ' + selectedTime + '\n👤 *CLIENTE:* ' + name + ' (' + phone + ')';
-      window.open('https://wa.me/' + (num.startsWith('55') ? num : '55' + num) + '?text=' + encodeURIComponent(msg), '_blank');
+      const num = (store.whatsapp || '').split('').filter(ch => ch >= '0' && ch <= '9').join('');
+      const nl = String.fromCharCode(10);
+      const message = '*NOVO AGENDAMENTO - ' + store.name + '*' + nl + nl + '✂️ *SERVIÇO:* ' + selectedService.name + nl + '👤 *PROFISSIONAL:* ' + (selectedService.professional || 'Geral') + nl + '📅 *DATA:* ' + date.split('-').reverse().join('/') + nl + '⏰ *HORÁRIO:* ' + selectedTime + nl + '👤 *CLIENTE:* ' + name + ' (' + phone + ')';
+      window.open('https://wa.me/' + (num.startsWith('55') ? num : '55' + num) + '?text=' + encodeURIComponent(message), '_blank');
       closeBookingModal();
     }
 
