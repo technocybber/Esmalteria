@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STUDIO VIP ESMALTERIA - Agendamento Online</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="AGENDA_DATA_STORE" type="application/json">{"store":{"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Sábado","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":""},"services":[{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}],"staff":[{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}]}</script>
+  <style>
+    .store-banner-name {
+      color: var(--title-color, #ffffff);
+      transition: color 0.2s ease;
+    }
+    @media (prefers-color-scheme: light) {
+      body { background-color: #f8fafc !important; color: #0f172a !important; }
+      .bg-\[\#060b14\], .bg-\[\#0b1120\], .bg-\[\#0f172a\] { background-color: #ffffff !important; }
+      .bg-\[\#090d16\] { background-color: #f1f5f9 !important; }
+      .border-\[\#1e293b\] { border-color: #e2e8f0 !important; }
+      .text-white:not(.store-banner-name) { color: #0f172a !important; }
+      .store-banner-name { color: var(--title-color-light, #0f172a) !important; text-shadow: none !important; }
+      .text-slate-100 { color: #0f172a !important; }
+      .text-slate-400 { color: #47569 !important; }
+      .status-open-badge { color: #047857 !important; }
+      .status-open-dot { background-color: #059669 !important; }
+      .status-closed-badge { color: #b91c1c !important; }
+      .status-closed-dot { background-color: #dc2626 !important; }
+      .schedule-info-address { color: #2563eb !important; }
+      input, select, textarea { background-color: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#060b14] text-slate-100 min-h-screen flex flex-col font-sans select-none pb-10">
+
+  <div id="expiration-screen" class="hidden fixed inset-0 z-50 bg-[#060b14] flex items-center justify-center p-6 text-center">
+    <div class="max-w-md w-full bg-[#0f172a] border border-red-500/30 p-8 rounded-3xl">
+      <h1 class="text-xl font-black text-white mb-2">Agendamentos Indisponíveis</h1>
+      <p class="text-sm text-slate-400">A licença de uso deste agendamento expirou.</p>
+    </div>
+  </div>
+
+  <div class="max-w-4xl mx-auto w-full min-h-screen bg-[#0b1120] border-x border-[#1e293b] flex flex-col shadow-2xl">
+    <header class="relative">
+      <img src="https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop" class="w-full h-36 sm:h-48 object-cover bg-slate-900">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0b1120]/75 via-transparent to-transparent pointer-events-none"></div>
+      <div class="absolute -bottom-6 left-4 sm:left-6 z-10">
+        <img src="https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop" onclick="handleClientLogoClick()" title="Toque 5 vezes para acesso administrativo" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-indigo-500 bg-white object-cover shadow-xl shrink-0 cursor-pointer transition-transform hover:scale-105 active:scale-95">
+      </div>
+    </header>
+
+    <!-- Título posicionado na linha de baixo do banner com cor harmoniosa -->
+    <section class="pt-8 px-4 sm:px-6">
+      <h1 id="client-store-title" class="store-banner-name text-lg sm:text-2xl font-black tracking-wide uppercase break-words" style="--title-color: #ffffff; --title-color-light: #0f172a; color: #ffffff;">
+        STUDIO VIP ESMALTERIA
+      </h1>
+    </section>
+
+    <section class="mt-2 px-4 sm:px-6 flex items-center gap-2 flex-wrap">
+      <div id="client-status-badge" class="status-open-badge flex items-center gap-1.5 text-xs text-emerald-400 font-bold">
+        <span id="client-status-dot" class="status-open-dot w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="client-status-text">Agendamento Aberto</span>
+      </div>
+      <a href="https://instagram.com/studiovipesmalteria" target="_blank" class="text-[10px] font-bold text-pink-400 bg-pink-500/10 px-2 py-0.5 rounded-lg border border-pink-500/30">@studiovipesmalteria</a>
+    </section>
+
+    <section class="mt-2 px-4 sm:px-6 py-2.5 border-b border-[#1e293b] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span>📅 <strong id="client-days">Segunda a Sábado</strong></span>
+        <span>•</span>
+        <span>⏰ <strong id="client-hours">00:00 às 23:00</strong></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="client-address-link" href="https://www.google.com/maps/search/?api=1&query=Av.%20Paulista%2C%201000%20-%20Sala%2042%2C%20Bela%20Vista" target="_blank" class="schedule-info-address text-slate-300 hover:text-sky-400 underline truncate">
+          📍 <span id="client-address">Av. Paulista, 1000 - Sala 42, Bela Vista</span>
+        </a>
+        <button type="button" onclick="openCancelModalDirect()" class="text-red-400 hover:text-red-300 font-bold underline whitespace-nowrap">❌ Desmarcar</button>
+      </div>
+    </section>
+
+    <section class="p-4 sm:p-6 pb-2">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="search-input" type="text" oninput="renderCatalog()" placeholder="🔍 Buscar serviço..." class="flex-1 bg-[#090d16] border border-[#1e293b] text-white px-3.5 py-2 text-xs rounded-xl outline-none">
+        <select id="staff-client-filter" onchange="renderCatalog()" class="bg-[#090d16] border border-[#1e293b] text-white px-3 py-2 text-xs rounded-xl outline-none">
+          <option value="ALL">Todos os Profissionais</option>
+          <option value="Ana Paula">Ana Paula</option><option value="Juliana Lima">Juliana Lima</option><option value="Mariana Costa">Mariana Costa</option><option value="Carla Souza">Carla Souza</option>
+        </select>
+      </div>
+    </section>
+
+    <main id="catalog-list" class="p-4 sm:p-6 flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 items-start"></main>
+
+    <footer class="py-4 px-4 text-center mt-auto border-t border-[#1e293b]/40">
+      <a href="https://technocybber.vercel.app/" target="_blank" class="text-[11px] font-bold text-slate-400 hover:text-slate-200">
+        Desenvolvido por <span class="text-slate-300">https://technocybber.vercel.app/</span>
+      </a>
+    </footer>
+  </div>
+
+  <!-- MODAL DE SENHA ADMIN NO CLIENTE -->
+  <div id="client-password-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#0f172a] border border-[#1e293b] w-full max-w-xs rounded-2xl p-5 shadow-2xl">
+      <h4 class="text-sm font-black text-white mb-2">🔐 Acesso Administrativo</h4>
+      <p class="text-xs text-slate-400 mb-3">Digite a senha do gestor:</p>
+      <input id="client-admin-pass-input" type="password" placeholder="••••" class="w-full bg-[#090d16] border border-indigo-500/60 text-white px-3 py-2 text-sm rounded-xl outline-none focus:border-indigo-500 mb-2">
+      <div id="client-admin-pass-error" class="hidden text-xs text-red-400 font-bold mb-3">Senha incorreta (use 1234).</div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="document.getElementById('client-password-modal').classList.add('hidden')" class="px-3 py-1.5 text-xs text-slate-400 hover:text-white">Cancelar</button>
+        <button type="button" onclick="verifyClientAdminPass()" class="px-4 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAINEL GESTOR COMPLETO NO CLIENTE -->
+  <div id="client-admin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#0f172a] border border-[#1e293b] w-full max-w-lg rounded-2xl p-5 shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1e293b]">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🛡️</span>
+          <div>
+            <h3 class="text-sm font-black text-white">Painel do Gestor</h3>
+            <p class="text-[10px] text-slate-400">Acesso Administrativo da Empresa</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeClientAdminModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+
+      <div class="flex gap-2 my-3 border-b border-[#1e293b] pb-2 text-xs font-bold overflow-x-auto">
+        <button id="admin-tab-btn-items" onclick="switchClientAdminTab('items')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white">💅 Procedimentos</button>
+        <button id="admin-tab-btn-sales" onclick="switchClientAdminTab('sales')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 flex items-center gap-1.5">
+          <span>📊 Faturamento</span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">✓ Ativo</span>
+        </button>
+        <button id="admin-tab-btn-stock" onclick="switchClientAdminTab('stock')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 flex items-center gap-1.5">
+          <span>👥 Vagas & Equipe</span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">✓ Ativo</span>
+        </button>
+      </div>
+
+      <div id="admin-tab-content-items" class="overflow-y-auto space-y-2 flex-1 pr-1 text-xs"></div>
+      <div id="admin-tab-content-sales" class="hidden overflow-y-auto space-y-3 flex-1 pr-1 text-xs"></div>
+      <div id="admin-tab-content-stock" class="hidden overflow-y-auto space-y-2 flex-1 pr-1 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CLIENTE AGENDAR / DESMARCAR -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#0f172a] border border-[#1e293b] w-full max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[92vh] flex flex-col p-4 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1e293b]">
+        <div>
+          <h3 class="text-sm font-black text-white">🗓️ Agendamento</h3>
+          <p id="modal-service-name" class="text-xs text-indigo-400 font-bold"></p>
+        </div>
+        <button onclick="closeBookingModal()" class="text-slate-400 hover:text-white font-bold p-1">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 my-2.5 p-1 bg-[#090d16] border border-[#1e293b] rounded-xl text-xs font-bold">
+        <button type="button" id="tab-action-book" onclick="switchModalActionTab('book')" class="py-1.5 rounded-lg bg-indigo-600 text-white">🗓️ Agendar</button>
+        <button type="button" id="tab-action-cancel" onclick="switchModalActionTab('cancel')" class="py-1.5 rounded-lg text-slate-400">❌ Desmarcar</button>
+      </div>
+
+      <!-- FORM AGENDAR -->
+      <div id="modal-form-book" class="overflow-y-auto space-y-3 py-1 flex-1 text-xs">
+        <div class="p-2.5 bg-[#090d16] rounded-xl border border-[#1e293b] flex justify-between items-center">
+          <div>
+            <div class="text-slate-400 text-[10px]">PROFISSIONAL / DURAÇÃO:</div>
+            <div id="modal-service-meta" class="font-bold text-white"></div>
+          </div>
+          <div id="modal-service-price" class="text-sm font-black text-emerald-400"></div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-400 mb-1">Selecione o Dia *</label>
+          <input id="booking-date" type="date" onchange="generateTimeSlots()" class="w-full bg-[#090d16] border border-[#1e293b] text-white p-2 rounded-xl outline-none">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-400 mb-1">Horário Disponível com o Profissional *</label>
+          <div id="time-slots-container" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Seu Nome *</label>
+            <input id="booking-name" type="text" placeholder="Nome completo" class="w-full bg-[#090d16] border border-[#1e293b] text-white p-2 rounded-xl outline-none">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">WhatsApp *</label>
+            <input id="booking-phone" type="tel" placeholder="(11) 98888-7777" class="w-full bg-[#090d16] border border-[#1e293b] text-white p-2 rounded-xl outline-none">
+          </div>
+        </div>
+
+        <div class="p-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xl space-y-1 text-[11px] text-slate-300">
+          <div class="font-bold text-amber-400">⚠️ Regra de Cancelamento</div>
+          <p>48h antes: isento. 24h a 47h: taxa de 25%. Menos de 24h: 50%.</p>
+          <label class="flex items-center gap-2 pt-1 cursor-pointer font-bold text-white">
+            <input id="booking-agree-policy" type="checkbox" onchange="toggleBookingButton()" class="w-4 h-4 rounded text-indigo-600">
+            <span>Concordo com as regras</span>
+          </label>
+        </div>
+
+        <button id="btn-submit-booking" type="button" disabled onclick="submitBookingWhatsapp()" class="w-full bg-slate-800 text-slate-500 font-black text-xs py-3 rounded-xl shadow cursor-not-allowed">💬 Confirmar no WhatsApp</button>
+      </div>
+
+      <!-- FORM DESMARCAR -->
+      <div id="modal-form-cancel" class="hidden overflow-y-auto space-y-3 py-1 flex-1 text-xs">
+        <div>
+          <label class="block font-bold text-slate-400 mb-1">Procedimento *</label>
+          <select id="cancel-service-select" onchange="updateCancelFeeCalculation()" class="w-full bg-[#090d16] border border-[#1e293b] text-white p-2 rounded-xl outline-none"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Data Marcada *</label>
+            <input id="cancel-date" type="date" onchange="updateCancelFeeCalculation()" class="w-full bg-[#090d16] border border-[#1e293b] text-white p-2 rounded-xl outline-none">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-400 mb-1">Horário *</label>
+            <input id="cancel-time" type="time" value="14:00" onchange="updateCancelFeeCalculation()" class="w-full bg-[#090d16] border border-[#1e293b] text-white p-2 rounded-xl outline-none">
+          </div>
+        </div>
+        <div class="p-2.5 bg-[#090d16] border border-amber-500/40 rounded-xl space-y-1 text-xs">
+          <div class="flex justify-between"><span class="text-slate-400">Antecedência:</span><span id="cancel-hours-ahead" class="font-bold text-white">Calculando...</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Taxa:</span><span id="cancel-fee-percent" class="font-bold text-amber-400">0%</span></div>
+          <div class="flex justify-between pt-1 border-t border-[#1e293b]"><span class="font-bold text-white">Valor:</span><span id="cancel-fee-amount" class="font-black text-emerald-400">R$ 0,00</span></div>
+        </div>
+        <button type="button" onclick="submitCancelBookingWhatsapp()" class="w-full bg-red-600 hover:bg-red-500 text-white font-black text-xs py-3 rounded-xl shadow cursor-pointer">❌ Solicitar Cancelamento</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let store = {"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Sábado","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":""};
+    let services = [{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}];
+    let staff = [{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}];
+    let bookingHistory = [];
+    let selectedService = null;
+    let selectedTime = null;
+    let calculatedCancelFee = { percent: 0, amount: 0, hours: 0 };
+    let clientLogoClicks = 0;
+    let clientLogoTimer = null;
+
+    const STORAGE_KEY_SERVICES = 'AGENDA_EXPORTED_' + store.name.replace(/\s+/g, '_') + '_SERVICES';
+    const STORAGE_KEY_STAFF = 'AGENDA_EXPORTED_' + store.name.replace(/\s+/g, '_') + '_STAFF';
+    const STORAGE_KEY_BOOKINGS = 'AGENDA_EXPORTED_' + store.name.replace(/\s+/g, '_') + '_BOOKINGS';
+
+    try {
+      const sv = localStorage.getItem(STORAGE_KEY_SERVICES);
+      if (sv) { const parsedSv = JSON.parse(sv); if (Array.isArray(parsedSv) && parsedSv.length > 0) services = parsedSv; }
+      const st = localStorage.getItem(STORAGE_KEY_STAFF);
+      if (st) { const parsedSt = JSON.parse(st); if (Array.isArray(parsedSt) && parsedSt.length > 0) staff = parsedSt; }
+      const bk = localStorage.getItem(STORAGE_KEY_BOOKINGS);
+      if (bk) bookingHistory = JSON.parse(bk);
+    } catch(e) {}
+
+    function saveClientState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SERVICES, JSON.stringify(services));
+        localStorage.setItem(STORAGE_KEY_STAFF, JSON.stringify(staff));
+        localStorage.setItem(STORAGE_KEY_BOOKINGS, JSON.stringify(bookingHistory));
+      } catch(e) {}
+    }
+
+    function getDayNumber(word) {
+      if (!word) return -1;
+      const w = word.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (/^dom/i.test(w)) return 0;
+      if (/^seg/i.test(w)) return 1;
+      if (/^ter/i.test(w)) return 2;
+      if (/^qua/i.test(w)) return 3;
+      if (/^qui/i.test(w)) return 4;
+      if (/^sex/i.test(w)) return 5;
+      if (/^sab/i.test(w)) return 6;
+      return -1;
+    }
+
+    function isDayOpen(daysStr, currentDayOfWeek) {
+      if (!daysStr) return true;
+      const s = daysStr.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      if (s.includes('todo') || s.includes('diari') || s.includes('24h') || s.includes('sempre') || s.includes('domingo a domingo')) {
+        return true;
+      }
+      const dayNameRx = '(dom(?:ingo)?|seg(?:unda(?:-feira)?)?|ter(?:ca(?:-feira)?)?|qua(?:rta(?:-feira)?)?|qui(?:nta(?:-feira)?)?|sex(?:ta(?:-feira)?)?|sab(?:ado)?)';
+      const rangeRx = new RegExp(dayNameRx + '\s*(?:a|ate|-|ao|as|e)\s*' + dayNameRx, 'i');
+      const match = s.match(rangeRx);
+
+      if (match) {
+        const startDay = getDayNumber(match[1]);
+        const endDay = getDayNumber(match[2]);
+        if (startDay !== -1 && endDay !== -1) {
+          if (startDay === endDay) return true;
+          return startDay <= endDay ? (currentDayOfWeek >= startDay && currentDayOfWeek <= endDay) : (currentDayOfWeek >= startDay || currentDayOfWeek <= endDay);
+        }
+      }
+
+      const tokens = s.match(/\b(dom|seg|ter|qua|qui|sex|sab)[a-z-]*/gi);
+      if (tokens && tokens.length > 0) {
+        const mentioned = tokens.map(t => getDayNumber(t)).filter(n => n !== -1);
+        if (mentioned.length > 0) return mentioned.includes(currentDayOfWeek);
+      }
+      return true;
+    }
+
+    function isTimeOpen(hoursStr, currentMinutes) {
+      if (!hoursStr) return true;
+      const s = hoursStr.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+
+      if (s.includes('24') || s.includes('dia todo') || s.includes('sempre') || s === '00:00 as 00:00' || s === '00:00 a 00:00' || s === '00:00 - 00:00' || s === '00:00-00:00') {
+        return true;
+      }
+
+      const timeRx = /(\d{1,2}(?:[:h]\d{2}|h)?)\s*(?:ate|as|ao|a|-)\s*(\d{1,2}(?:[:h]\d{2}|h)?)/gi;
+      let match, rangesFound = 0;
+
+      function toMinutes(tStr) {
+        if (!tStr) return null;
+        const m = tStr.match(/(\d{1,2})(?:[:h](\d{2})|h)?/i);
+        if (!m) return null;
+        return parseInt(m[1], 10) * 60 + parseInt(m[2] || '0', 10);
+      }
+
+      while ((match = timeRx.exec(s)) !== null) {
+        rangesFound++;
+        const start = toMinutes(match[1]);
+        let end = toMinutes(match[2]);
+
+        if (start !== null && end !== null) {
+          if (start === end) return true;
+          if (end === 0 && start > 0) end = 24 * 60;
+
+          if (start <= end) {
+            if (currentMinutes >= start && currentMinutes <= end) return true;
+          } else {
+            if (currentMinutes >= start || currentMinutes <= end) return true;
+          }
+        }
+      }
+      return rangesFound === 0;
+    }
+
+    function isStoreOpen(days, hours) {
+      const now = new Date();
+      return isDayOpen(days, now.getDay()) && isTimeOpen(hours, now.getHours() * 60 + now.getMinutes());
+    }
+
+    function updateClientStoreStatusBadge() {
+      const isOpen = isStoreOpen(store.days, store.hours);
+      const badge = document.getElementById('client-status-badge');
+      const dot = document.getElementById('client-status-dot');
+      const text = document.getElementById('client-status-text');
+      if (badge && dot && text) {
+        if (isOpen) {
+          badge.className = 'status-open-badge flex items-center gap-1.5 text-xs text-emerald-400 font-bold';
+          dot.className = 'status-open-dot w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+          text.textContent = 'Agendamento Aberto';
+        } else {
+          badge.className = 'status-closed-badge flex items-center gap-1.5 text-xs text-rose-400 font-bold';
+          dot.className = 'status-closed-dot w-2 h-2 rounded-full bg-rose-500';
+          text.textContent = 'Agendamento Fechado';
+        }
+      }
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const c = document.getElementById('catalog-list');
+      if (!c) return;
+      const q = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+      const staffSel = document.getElementById('staff-client-filter')?.value || 'ALL';
+      const storeIsOpen = isStoreOpen(store.days, store.hours);
+
+      const filtered = services.filter(s => {
+        const matchesQuery = !q || s.name.toLowerCase().includes(q);
+        const matchesStaff = staffSel === 'ALL' || s.professional === staffSel;
+        return matchesQuery && matchesStaff;
+      });
+
+      if (filtered.length === 0) {
+        c.innerHTML = '<div class="col-span-full text-center py-10 text-slate-500 text-xs">Nenhum serviço disponível.</div>';
+        return;
+      }
+
+      c.innerHTML = filtered.map(s => {
+        const prof = staff.find(st => st.name === s.professional);
+        const isUnavailable = Boolean(store.stockModuleUnlocked && prof && prof.active === false);
+        const isBlocked = !storeIsOpen || isUnavailable;
+
+        let btnLabel = 'Agendar';
+        if (!storeIsOpen) btnLabel = 'Fechado';
+        else if (isUnavailable) btnLabel = 'Pausado';
+
+        return `
+          <div class="bg-[#090d16] border border-[#1e293b] rounded-2xl p-3 flex gap-3 items-center ${isBlocked ? 'opacity-60' : ''}">
+            <div class="relative shrink-0">
+              <img src="${s.image}" class="w-16 h-16 rounded-xl object-cover bg-slate-900 border border-slate-800" onerror="this.src='https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=120&fit=crop'">
+              ${!storeIsOpen ? '<span class="absolute inset-0 bg-black/80 flex items-center justify-center text-[8px] font-black text-rose-400 rounded-xl">FECHADO</span>' : ''}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-xs sm:text-sm font-bold text-white truncate">${s.name}</h3>
+              <div class="text-[10px] text-slate-400">⏱ ${s.duration} • 👤 ${s.professional || 'Geral'}</div>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-xs font-black text-indigo-400">R$ ${Number(s.price).toFixed(2).replace('.', ',')}</span>
+                <button onclick="openBookingModal('${s.id}')" ${isBlocked ? 'disabled' : ''} class="text-[11px] font-black px-3 py-1.5 rounded-xl ${isBlocked ? 'bg-slate-800 text-slate-500 cursor-not-allowed opacity-60' : 'bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer active:scale-95'}">
+                  ${btnLabel}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openBookingModal(id) {
+      if (!isStoreOpen(store.days, store.hours)) {
+        alert('O estabelecimento está fechado no momento.');
+        return;
+      }
+      selectedService = services.find(x => String(x.id) === String(id));
+      if (!selectedService) return;
+
+      document.getElementById('modal-service-name').textContent = selectedService.name;
+      document.getElementById('modal-service-meta').textContent = (selectedService.professional || 'Geral') + ' (' + selectedService.duration + ')';
+      document.getElementById('modal-service-price').textContent = 'R$ ' + Number(selectedService.price).toFixed(2).replace('.', ',');
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateStr = tomorrow.toISOString().split('T')[0];
+      document.getElementById('booking-date').value = dateStr;
+      document.getElementById('booking-date').min = new Date().toISOString().split('T')[0];
+
+      populateCancelServiceSelect();
+      document.getElementById('cancel-service-select').value = selectedService.id;
+      document.getElementById('cancel-date').value = dateStr;
+      document.getElementById('booking-agree-policy').checked = false;
+
+      generateTimeSlots();
+      switchModalActionTab('book');
+      updateCancelFeeCalculation();
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function openCancelModalDirect() {
+      populateCancelServiceSelect();
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('cancel-date').value = tomorrow.toISOString().split('T')[0];
+      switchModalActionTab('cancel');
+      updateCancelFeeCalculation();
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() { document.getElementById('booking-modal').classList.add('hidden'); }
+
+    function switchModalActionTab(action) {
+      document.getElementById('modal-form-book').classList.toggle('hidden', action !== 'book');
+      document.getElementById('modal-form-cancel').classList.toggle('hidden', action === 'book');
+      document.getElementById('tab-action-book').className = action === 'book' ? 'py-1.5 rounded-lg bg-indigo-600 text-white' : 'py-1.5 rounded-lg text-slate-400';
+      document.getElementById('tab-action-cancel').className = action !== 'book' ? 'py-1.5 rounded-lg bg-red-600 text-white' : 'py-1.5 rounded-lg text-slate-400';
+    }
+
+    function generateTimeSlots() {
+      const container = document.getElementById('time-slots-container');
+      const dateVal = document.getElementById('booking-date')?.value || '';
+      const profName = selectedService ? (selectedService.professional || 'Geral') : 'Geral';
+      const slots = ['08:00', '09:00', '10:00', '11:00', '13:30', '14:30', '15:30', '16:30', '17:30', '18:30'];
+
+      const occupied = bookingHistory
+        .filter(b => b.date === dateVal && b.professional === profName && b.status !== 'cancelado')
+        .map(b => b.time);
+
+      const available = slots.filter(h => !occupied.includes(h));
+
+      if (available.length === 0) {
+        selectedTime = null;
+        container.innerHTML = '<div class="col-span-full text-center py-2 text-[11px] text-amber-400 font-bold bg-amber-500/10 rounded-lg border border-amber-500/20">Todos os horários com ' + profName + ' estão ocupados nesta data. Escolha outro dia ou profissional.</div>';
+        toggleBookingButton();
+        return;
+      }
+
+      if (!selectedTime || occupied.includes(selectedTime)) {
+        selectedTime = available[0];
+      }
+
+      container.innerHTML = slots.map(h => {
+        const isOcc = occupied.includes(h);
+        if (isOcc) {
+          return '<button type="button" disabled class="py-1 text-[11px] font-bold rounded-lg border bg-[#060b14] text-slate-600 border-[#1e293b] line-through cursor-not-allowed opacity-50">' + h + ' (Ocupado)</button>';
+        }
+        const isSel = h === selectedTime;
+        return '<button type="button" onclick="selectTimeSlot(\'' + h + '\', this)" class="client-slot py-1 text-[11px] font-bold rounded-lg border ' + (isSel ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-[#060b14] text-slate-300 border-[#1e293b]') + '">' + h + '</button>';
+      }).join('');
+
+      toggleBookingButton();
+    }
+
+    function selectTimeSlot(time, btn) {
+      selectedTime = time;
+      document.querySelectorAll('.client-slot').forEach(b => {
+        if (!b.disabled) b.className = 'client-slot py-1 text-[11px] font-bold rounded-lg border bg-[#060b14] text-slate-300 border-[#1e293b]';
+      });
+      btn.className = 'client-slot py-1 text-[11px] font-bold rounded-lg border bg-indigo-600 text-white border-indigo-500';
+      toggleBookingButton();
+    }
+
+    function toggleBookingButton() {
+      const ok = document.getElementById('booking-agree-policy')?.checked;
+      const b = document.getElementById('btn-submit-booking');
+      if (b) {
+        if (ok && selectedTime) {
+          b.disabled = false;
+          b.className = 'w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs py-3 rounded-xl shadow cursor-pointer';
+        } else {
+          b.disabled = true;
+          b.className = 'w-full bg-slate-800 text-slate-500 font-black text-xs py-3 rounded-xl shadow cursor-not-allowed';
+        }
+      }
+    }
+
+    function populateCancelServiceSelect() {
+      const sel = document.getElementById('cancel-service-select');
+      if (sel) sel.innerHTML = services.map(s => '<option value="' + s.id + '">' + s.name + ' (' + (s.professional || 'Geral') + ')</option>').join('');
+    }
+
+    function updateCancelFeeCalculation() {
+      const sId = document.getElementById('cancel-service-select')?.value;
+      const dVal = document.getElementById('cancel-date')?.value;
+      const tVal = document.getElementById('cancel-time')?.value || '12:00';
+      const s = services.find(x => String(x.id) === String(sId)) || services[0];
+      if (!s || !dVal) return;
+
+      const diffHours = Math.floor((new Date(dVal + 'T' + tVal + ':00') - new Date()) / (1000 * 60 * 60));
+      let pct = diffHours >= 48 ? 0 : (diffHours >= 24 ? 25 : (diffHours >= 0 ? 50 : 70));
+      const fee = (Number(s.price) || 0) * (pct / 100);
+      calculatedCancelFee = { percent: pct, amount: fee, hours: diffHours };
+
+      document.getElementById('cancel-hours-ahead').textContent = diffHours + 'h';
+      document.getElementById('cancel-fee-percent').textContent = pct + '%';
+      document.getElementById('cancel-fee-amount').textContent = 'R$ ' + fee.toFixed(2).replace('.', ',');
+    }
+
+    function submitBookingWhatsapp() {
+      const name = document.getElementById('booking-name').value.trim() || 'Cliente';
+      const phone = document.getElementById('booking-phone').value.trim();
+      const date = document.getElementById('booking-date').value;
+
+      bookingHistory.push({
+        id: 'bk_' + Date.now(),
+        date: date,
+        time: selectedTime,
+        professional: selectedService.professional || 'Geral',
+        customer: name,
+        service: selectedService.name,
+        price: Number(selectedService.price) || 0,
+        status: 'confirmado'
+      });
+      saveClientState();
+
+      const num = (store.whatsapp || '').replace(/\D/g, '');
+      const msg = '*NOVO AGENDAMENTO - ' + store.name + '*\n\n💅 *SERVIÇO:* ' + selectedService.name + '\n👤 *PROFISSIONAL:* ' + (selectedService.professional || 'Geral') + '\n📅 *DATA:* ' + date.split('-').reverse().join('/') + '\n⏰ *HORÁRIO:* ' + selectedTime + '\n👤 *CLIENTE:* ' + name + ' (' + phone + ')';
+      window.open('https://wa.me/' + (num.startsWith('55') ? num : '55' + num) + '?text=' + encodeURIComponent(msg), '_blank');
+      closeBookingModal();
+    }
+
+    function submitCancelBookingWhatsapp() {
+      const sId = document.getElementById('cancel-service-select').value;
+      const s = services.find(x => String(x.id) === String(sId)) || services[0];
+      const dVal = document.getElementById('cancel-date').value;
+      const tVal = document.getElementById('cancel-time').value;
+
+      const profName = s.professional || 'Geral';
+      const item = bookingHistory.find(b => b.date === dVal && b.time === tVal && b.professional === profName && b.status !== 'cancelado');
+      if (item) {
+        item.status = 'cancelado';
+        saveClientState();
+      }
+
+      const num = (store.whatsapp || '').replace(/\D/g, '');
+      const msg = '*DESMARQUE - ' + store.name + '*\n\n❌ *SERVIÇO:* ' + s.name + ' (' + profName + ')\n📅 *DATA:* ' + dVal.split('-').reverse().join('/') + ' às ' + tVal + '\n📊 *TAXA:* ' + calculatedCancelFee.percent + '% (R$ ' + calculatedCancelFee.amount.toFixed(2).replace('.', ',') + ')';
+      window.open('https://wa.me/' + (num.startsWith('55') ? num : '55' + num) + '?text=' + encodeURIComponent(msg), '_blank');
+      closeBookingModal();
+    }
+
+    // GESTÃO ADMIN NO CLIENTE (5 TOQUES NO LOGO)
+    function handleClientLogoClick() {
+      clientLogoClicks++;
+      clearTimeout(clientLogoTimer);
+      clientLogoTimer = setTimeout(() => { clientLogoClicks = 0; }, 1500);
+      if (clientLogoClicks >= 5) {
+        clientLogoClicks = 0;
+        document.getElementById('client-password-modal').classList.remove('hidden');
+        document.getElementById('client-admin-pass-input').value = '';
+        document.getElementById('client-admin-pass-error').classList.add('hidden');
+        document.getElementById('client-admin-pass-input').focus();
+      }
+    }
+
+    function verifyClientAdminPass() {
+      const pass = document.getElementById('client-admin-pass-input').value.trim();
+      if (pass === '1234' || pass === 'admin') {
+        document.getElementById('client-password-modal').classList.add('hidden');
+        openClientAdminModal();
+      } else {
+        document.getElementById('client-admin-pass-error').classList.remove('hidden');
+      }
+    }
+
+    function openClientAdminModal() {
+      document.getElementById('client-admin-modal').classList.remove('hidden');
+      renderClientAdminItems();
+      renderClientAdminSales();
+      renderClientAdminStock();
+    }
+
+    function closeClientAdminModal() {
+      document.getElementById('client-admin-modal').classList.add('hidden');
+      saveClientState();
+      renderCatalog();
+    }
+
+    function switchClientAdminTab(tab) {
+      ['items', 'sales', 'stock'].forEach(t => {
+        const btn = document.getElementById('admin-tab-btn-' + t);
+        const content = document.getElementById('admin-tab-content-' + t);
+        if (content) content.classList.toggle('hidden', t !== tab);
+        if (btn) {
+          btn.className = t === tab ? 'px-3 py-1.5 rounded-lg bg-indigo-600 text-white flex items-center gap-1.5' : 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 flex items-center gap-1.5';
+        }
+      });
+    }
+
+    function renderClientAdminItems() {
+      const c = document.getElementById('admin-tab-content-items');
+      c.innerHTML = services.map(s => `
+        <div class="p-2.5 bg-[#090d16] border border-[#1e293b] rounded-xl flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="${s.image}" class="w-9 h-9 rounded-lg object-cover bg-slate-800 shrink-0">
+            <div class="min-w-0">
+              <div class="truncate font-bold text-white">${s.name}</div>
+              <div class="text-[10px] text-slate-400">${s.duration} - ${s.professional || 'Geral'}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="text-slate-400 text-xs">R$</span>
+            <input type="number" step="0.50" value="${Number(s.price).toFixed(2)}" onchange="updateClientItemPrice('${s.id}', this.value)" class="w-20 bg-[#060b14] border border-[#1e293b] px-1.5 py-1 text-white text-right rounded font-bold">
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateClientItemPrice(id, val) {
+      const s = services.find(x => String(x.id) === String(id));
+      if (s) {
+        s.price = parseFloat(val) || s.price;
+        saveClientState();
+      }
+    }
+
+    function renderClientAdminSales() {
+      const c = document.getElementById('admin-tab-content-sales');
+      if (!store.salesModuleUnlocked) {
+        c.innerHTML = '<div class="p-6 text-center text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded-xl">🔒 Módulo de Relatório Financeiro Bloqueado.<br><span class="text-[10px] text-slate-400">Ative este módulo no Editor Supremo antes de exportar.</span></div>';
+        return;
+      }
+
+      let total = 0, confirmedCount = 0;
+      bookingHistory.forEach(b => {
+        total += Number(b.price) || 0;
+        if (b.status !== 'cancelado') confirmedCount++;
+      });
+
+      c.innerHTML = `
+        <div class="grid grid-cols-2 gap-2 text-center">
+          <div class="p-2.5 bg-[#090d16] border border-[#1e293b] rounded-xl">
+            <div class="text-[10px] text-slate-400">Total Faturado / Retido</div>
+            <div class="text-sm font-black text-emerald-400">R$ ${total.toFixed(2).replace('.', ',')}</div>
+          </div>
+          <div class="p-2.5 bg-[#090d16] border border-[#1e293b] rounded-xl">
+            <div class="text-[10px] text-slate-400">Confirmados / Total</div>
+            <div class="text-sm font-black text-white">${confirmedCount} / ${bookingHistory.length}</div>
+          </div>
+        </div>
+        <div class="space-y-2 mt-2">
+          ${bookingHistory.length === 0 ? '<div class="text-slate-500 text-center py-4">Nenhum agendamento registrado ainda.</div>' : bookingHistory.map(b => {
+            const isCancel = b.status === 'cancelado';
+            return `
+              <div class="p-2.5 bg-[#090d16] border ${isCancel ? 'border-red-500/30 bg-red-950/10' : 'border-[#1e293b]'} rounded-xl">
+                <div class="flex justify-between font-bold text-white">
+                  <span>${b.customer || 'Cliente'} ${isCancel ? '<span class="text-[10px] text-red-400">(Desmarcado)</span>' : ''}</span>
+                  <span class="${isCancel ? 'text-amber-400' : 'text-emerald-400'}">R$ ${Number(b.price).toFixed(2).replace('.', ',')}</span>
+                </div>
+                <div class="text-[10px] text-slate-400 mt-0.5">${b.service} • ${b.date} às ${b.time} • 👤 ${b.professional}</div>
+              </div>
+            `;
+          }).reverse().join('')}
+        </div>
+      `;
+    }
+
+    function renderClientAdminStock() {
+      const c = document.getElementById('admin-tab-content-stock');
+      if (!store.stockModuleUnlocked) {
+        c.innerHTML = '<div class="p-6 text-center text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded-xl">🔒 Módulo de Gestão de Vagas Bloqueado.<br><span class="text-[10px] text-slate-400">Ative este módulo no Editor Supremo antes de exportar.</span></div>';
+        return;
+      }
+
+      c.innerHTML = staff.map(st => {
+        const isAct = st.active !== false;
+        return `
+          <div class="p-2.5 bg-[#090d16] border border-[#1e293b] rounded-xl flex items-center justify-between">
+            <div>
+              <div class="font-bold text-white">${st.name}</div>
+              <div class="text-[10px] ${isAct ? 'text-emerald-400' : 'text-red-400 font-bold'}">
+                Status: ${isAct ? 'Disponível para Agendamento' : 'Indisponível / Folga'}
+              </div>
+            </div>
+            <button onclick="toggleStaffStatusClient('${st.id}')" class="text-xs font-black px-3 py-1.5 rounded-lg ${isAct ? 'bg-red-600/20 text-red-400 border border-red-500/30' : 'bg-emerald-600/20 text-emerald-400 border border-emerald-500/30'}">
+              ${isAct ? 'Pausar Agenda' : 'Liberar Agenda'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleStaffStatusClient(id) {
+      const st = staff.find(x => x.id === id);
+      if (st) {
+        st.active = !st.active;
+        saveClientState();
+        renderClientAdminStock();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateClientStoreStatusBadge();
+      setInterval(updateClientStoreStatusBadge, 60000);
+      if (store.expirationDate && new Date().toISOString().split('T')[0] > store.expirationDate) {
+        document.getElementById('expiration-screen').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
