@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+<!-- versao: senha-corrigida-v2 -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>STUDIO VIP ESMALTERIA - Agendamento Online</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script id="AGENDA_DATA_STORE" type="application/json">{"store":{"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Sábado","hours":"08:00 às 00:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":"","scheduleText":"Todos os dias 24Horas;"},"services":[{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}],"staff":[{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}]}</script>
+  <script id="AGENDA_DATA_STORE" type="application/json">{"store":{"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Segunda","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":"","scheduleText":"Todos os dias 24Horas;"},"services":[{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}],"staff":[{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}]}</script>
   <style>
     .store-banner-name {
       color: var(--title-color, #ffffff);
@@ -101,7 +102,6 @@
       <h4 class="text-sm font-black text-white mb-2">🔐 Acesso Administrativo</h4>
       <p class="text-xs text-slate-400 mb-3">Digite a senha do gestor:</p>
       <input id="client-admin-pass-input" type="password" placeholder="••••" class="w-full bg-[#090d16] border border-indigo-500/60 text-white px-3 py-2 text-sm rounded-xl outline-none focus:border-indigo-500 mb-2">
-      <div id="client-admin-pass-error" class="hidden text-xs text-red-400 font-bold mb-3">Senha incorreta (use 1234).</div>
       <div class="flex justify-end gap-2">
         <button type="button" onclick="document.getElementById('client-password-modal').classList.add('hidden')" class="px-3 py-1.5 text-xs text-slate-400 hover:text-white">Cancelar</button>
         <button type="button" onclick="verifyClientAdminPass()" class="px-4 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl">Entrar</button>
@@ -227,7 +227,7 @@
   </div>
 
   <script>
-    let store = {"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Sábado","hours":"08:00 às 00:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":"","scheduleText":"Todos os dias 24Horas;"};
+    let store = {"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Segunda","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":"","scheduleText":"Todos os dias 24Horas;"};
     let services = [{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}];
     let staff = [{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}];
     const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz6NyriHqNGGM86rZUH-V9_LUUea6ei8yRnn95dA25cN5qLQLqk1f_jpTr56xDB62Q/exec';
@@ -662,7 +662,6 @@
         clientLogoClicks = 0;
         document.getElementById('client-password-modal').classList.remove('hidden');
         document.getElementById('client-admin-pass-input').value = '';
-        document.getElementById('client-admin-pass-error').classList.add('hidden');
         document.getElementById('client-admin-pass-input').focus();
       }
     }
@@ -673,7 +672,9 @@
         document.getElementById('client-password-modal').classList.add('hidden');
         openClientAdminModal();
       } else {
-        document.getElementById('client-admin-pass-error').classList.remove('hidden');
+        alert('Senha incorreta! Digite a senha de administrador.');
+        document.getElementById('client-admin-pass-input').value = '';
+        document.getElementById('client-admin-pass-input').focus();
       }
     }
 
