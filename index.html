@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- versao: senha-corrigida-v2 -->
+<!-- versao: senha-segura-v3 agenda-online-v4 -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>STUDIO VIP ESMALTERIA - Agendamento Online</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script id="AGENDA_DATA_STORE" type="application/json">{"store":{"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Segunda","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":"","scheduleText":"Todos os dias 24Horas;"},"services":[{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}],"staff":[{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}]}</script>
+  <script id="AGENDA_DATA_STORE" type="application/json">{"store":{"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Segunda","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":false,"stockModuleUnlocked":false,"expirationDate":"","scheduleText":"Todos os dias 24Horas;","adminPassHash":"s1$89e90db320c963ac74d53b8dc7507572$20000$1ca00c99e6b6926fa071dc3306392596d7052127878d767fabe31b2bb7a11ac0"},"services":[{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}],"staff":[{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}]}</script>
   <style>
     .store-banner-name {
       color: var(--title-color, #ffffff);
@@ -101,7 +101,7 @@
     <div class="bg-[#0f172a] border border-[#1e293b] w-full max-w-xs rounded-2xl p-5 shadow-2xl">
       <h4 class="text-sm font-black text-white mb-2">🔐 Acesso Administrativo</h4>
       <p class="text-xs text-slate-400 mb-3">Digite a senha do gestor:</p>
-      <input id="client-admin-pass-input" type="password" placeholder="••••" class="w-full bg-[#090d16] border border-indigo-500/60 text-white px-3 py-2 text-sm rounded-xl outline-none focus:border-indigo-500 mb-2">
+      <input id="client-admin-pass-input" type="password" onkeydown="if(event.key==='Enter'){verifyClientAdminPass();}" placeholder="••••••••" class="w-full bg-[#090d16] border border-indigo-500/60 text-white px-3 py-2 text-sm rounded-xl outline-none focus:border-indigo-500 mb-2">
       <div class="flex justify-end gap-2">
         <button type="button" onclick="document.getElementById('client-password-modal').classList.add('hidden')" class="px-3 py-1.5 text-xs text-slate-400 hover:text-white">Cancelar</button>
         <button type="button" onclick="verifyClientAdminPass()" class="px-4 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl">Entrar</button>
@@ -127,11 +127,11 @@
         <button id="admin-tab-btn-items" onclick="switchClientAdminTab('items')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white">✂️ Procedimentos</button>
         <button id="admin-tab-btn-sales" onclick="switchClientAdminTab('sales')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 flex items-center gap-1.5">
           <span>📊 Faturamento</span>
-          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">✓ Ativo</span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400">🔒</span>
         </button>
         <button id="admin-tab-btn-stock" onclick="switchClientAdminTab('stock')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 flex items-center gap-1.5">
           <span>👥 Vagas & Equipe</span>
-          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400">✓ Ativo</span>
+          <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400">🔒</span>
         </button>
       </div>
 
@@ -216,18 +216,22 @@
             <input id="cancel-time" type="time" value="14:00" onchange="updateCancelFeeCalculation()" class="w-full bg-[#090d16] border border-[#1e293b] text-white p-2 rounded-xl outline-none">
           </div>
         </div>
+        <div>
+          <label class="block font-bold text-slate-400 mb-1">WhatsApp usado no agendamento *</label>
+          <input id="cancel-phone" type="tel" placeholder="(11) 98888-7777" class="w-full bg-[#090d16] border border-[#1e293b] text-white p-2 rounded-xl outline-none">
+        </div>
         <div class="p-2.5 bg-[#090d16] border border-amber-500/40 rounded-xl space-y-1 text-xs">
           <div class="flex justify-between"><span class="text-slate-400">Antecedência:</span><span id="cancel-hours-ahead" class="font-bold text-white">Calculando...</span></div>
           <div class="flex justify-between"><span class="text-slate-400">Taxa:</span><span id="cancel-fee-percent" class="font-bold text-amber-400">0%</span></div>
           <div class="flex justify-between pt-1 border-t border-[#1e293b]"><span class="font-bold text-white">Valor:</span><span id="cancel-fee-amount" class="font-black text-emerald-400">R$ 0,00</span></div>
         </div>
-        <button type="button" onclick="submitCancelBookingWhatsapp()" class="w-full bg-red-600 hover:bg-red-500 text-white font-black text-xs py-3 rounded-xl shadow cursor-pointer">❌ Solicitar Cancelamento</button>
+        <button id="btn-submit-cancel" type="button" onclick="submitCancelBookingWhatsapp()" class="w-full bg-red-600 hover:bg-red-500 text-white font-black text-xs py-3 rounded-xl shadow cursor-pointer">❌ Solicitar Cancelamento</button>
       </div>
     </div>
   </div>
 
   <script>
-    let store = {"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Segunda","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":true,"stockModuleUnlocked":true,"expirationDate":"","scheduleText":"Todos os dias 24Horas;"};
+    let store = {"name":"STUDIO VIP ESMALTERIA","titleTheme":"light","instagram":"studiovipesmalteria","whatsapp":"11986756309","days":"Segunda a Segunda","hours":"00:00 às 23:00","address":"Av. Paulista, 1000 - Sala 42, Bela Vista","logo":"https://images.unsplash.com/photo-1572743686183-729b40b9230e?w=120&h=120&fit=crop","banner":"https://images.unsplash.com/photo-1690749072212-373daf1d58ca?w=1200&h=400&fit=crop","salesModuleUnlocked":false,"stockModuleUnlocked":false,"expirationDate":"","scheduleText":"Todos os dias 24Horas;","adminPassHash":"s1$89e90db320c963ac74d53b8dc7507572$20000$1ca00c99e6b6926fa071dc3306392596d7052127878d767fabe31b2bb7a11ac0"};
     let services = [{"id":"1","name":"Alongamento em Gel + Esmaltação","price":140,"duration":"1h 30min","category":"Alongamento","professional":"Ana Paula","description":"Alongamento natural em gel moldado com cutilagem e esmaltação em gel de longa duração.","image":"https://images.unsplash.com/photo-1693776529298-f853f526665e?w=500&fit=crop"},{"id":"2","name":"Manicure & Pedicure Tradicional","price":75,"duration":"1h","category":"Mãos & Pés","professional":"Juliana Lima","description":"Cutilagem perfeita, lixamento, hidratação nutritiva e esmaltação tradicional impecável.","image":"https://images.unsplash.com/photo-1677739424301-ba2cdf1631e9?w=500&fit=crop"},{"id":"3","name":"Blindagem de Unhas + Nail Art","price":95,"duration":"1h 15min","category":"Nail Art & Gel","professional":"Mariana Costa","description":"Reforço protetor com base em gel para evitar quebras, finalizado com decoração artística.","image":"https://images.unsplash.com/photo-1688583417757-9060cba25399?w=500&fit=crop"}];
     let staff = [{"id":"st1","name":"Ana Paula","role":"Nail Designer Master","active":true,"maxDaily":8},{"id":"st2","name":"Juliana Lima","role":"Manicure & Pedicure","active":true,"maxDaily":12},{"id":"st3","name":"Mariana Costa","role":"Especialista em Nail Art","active":true,"maxDaily":10},{"id":"st4","name":"Carla Souza","role":"Podóloga & Spa dos Pés","active":true,"maxDaily":10}];
     const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz6NyriHqNGGM86rZUH-V9_LUUea6ei8yRnn95dA25cN5qLQLqk1f_jpTr56xDB62Q/exec';
@@ -249,6 +253,89 @@
         console.error('Falha ao sincronizar agendamento com a planilha:', error);
       }
     }
+    // ===== AGENDA ONLINE (horários compartilhados pela planilha) =====
+    let agendaCacheOcupados = {};
+    let agendaConsultaSeq = 0;
+    let agendaEnviando = false;
+    function agendaOnlineAtiva() { return !!SHEET_WEBHOOK_URL && SHEET_WEBHOOK_URL !== 'CONFIGURAR_URL_APPS_SCRIPT'; }
+    function agendaSoDigitos(v) { return String(v == null ? '' : v).split('').filter(function (ch) { return ch >= '0' && ch <= '9'; }).join(''); }
+    function agendaPad2(n) { return String(n).padStart(2, '0'); }
+    function agendaDataLocal(somarDias) {
+      const d = new Date();
+      d.setDate(d.getDate() + (somarDias || 0));
+      return d.getFullYear() + '-' + agendaPad2(d.getMonth() + 1) + '-' + agendaPad2(d.getDate());
+    }
+    function agendaHoraLocal() { const d = new Date(); return agendaPad2(d.getHours()) + ':' + agendaPad2(d.getMinutes()); }
+    function agendaChamar(params, tempoMs) {
+      return new Promise(function (resolve, reject) {
+        if (!agendaOnlineAtiva()) { reject(new Error('planilha não configurada')); return; }
+        const nomeCb = '__agenda_' + Date.now() + '_' + Math.floor(Math.random() * 1000000);
+        const script = document.createElement('script');
+        let terminou = false;
+        function fim() {
+          terminou = true;
+          clearTimeout(timer);
+          window[nomeCb] = function () {};
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+        const timer = setTimeout(function () { if (terminou) return; fim(); reject(new Error('tempo esgotado')); }, tempoMs || 12000);
+        window[nomeCb] = function (dados) { if (terminou) return; fim(); resolve(dados || {}); };
+        script.onerror = function () { if (terminou) return; fim(); reject(new Error('falha de conexão')); };
+        const qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k] == null ? '' : params[k]); }).join('&');
+        script.src = SHEET_WEBHOOK_URL + '?' + qs + '&loja=' + encodeURIComponent(store.name || '') + '&callback=' + nomeCb + '&_=' + Date.now();
+        document.body.appendChild(script);
+      });
+    }
+    function agendaAtualizarOcupados(dateVal, profName) {
+      const chave = dateVal + '|' + profName;
+      const seq = ++agendaConsultaSeq;
+      agendaChamar({ acao: 'ocupados', data: dateVal, prof: profName })
+        .then(function (r) {
+          if (r && r.status === 'ok' && Array.isArray(r.ocupados)) agendaCacheOcupados[chave] = { lista: r.ocupados.map(function (o) { return String(o.hora || ''); }) };
+          else agendaCacheOcupados[chave] = { lista: [], falhou: true };
+        }, function () { agendaCacheOcupados[chave] = { lista: [], falhou: true }; })
+        .then(function () { if (seq === agendaConsultaSeq) generateTimeSlots(); });
+    }
+    function agendaMostrarConfirmacao(titulo, texto, waUrl) {
+      let fundo = document.getElementById('agenda-confirmacao');
+      if (!fundo) {
+        fundo = document.createElement('div');
+        fundo.id = 'agenda-confirmacao';
+        fundo.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;';
+        document.body.appendChild(fundo);
+      }
+      fundo.innerHTML = '';
+      fundo.style.display = 'flex';
+      const caixa = document.createElement('div');
+      caixa.style.cssText = 'background:#0f1523;border:1px solid #1e293b;border-radius:16px;padding:20px;max-width:360px;width:100%;text-align:center;font-family:inherit;';
+      const t = document.createElement('div');
+      t.style.cssText = 'color:#fff;font-weight:900;font-size:18px;margin-bottom:8px;';
+      t.textContent = titulo;
+      const p = document.createElement('div');
+      p.style.cssText = 'color:#cbd5e1;font-size:13px;line-height:1.4;margin-bottom:14px;';
+      p.textContent = texto;
+      const a = document.createElement('a');
+      a.id = 'agenda-confirmacao-whats';
+      a.href = waUrl;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.style.cssText = 'display:block;background:#059669;color:#fff;font-weight:900;font-size:14px;padding:12px;border-radius:12px;text-decoration:none;';
+      a.textContent = '💬 Enviar no WhatsApp';
+      const fechar = document.createElement('button');
+      fechar.type = 'button';
+      fechar.style.cssText = 'margin-top:10px;background:none;border:0;color:#94a3b8;font-size:12px;cursor:pointer;';
+      fechar.textContent = 'Fechar';
+      fechar.onclick = function () { fundo.style.display = 'none'; };
+      a.addEventListener('click', function () { setTimeout(function () { fundo.style.display = 'none'; }, 400); });
+      caixa.appendChild(t); caixa.appendChild(p); caixa.appendChild(a); caixa.appendChild(fechar);
+      fundo.appendChild(caixa);
+    }
+    function agendaLinkWhats(mensagem) {
+      const num = agendaSoDigitos(store.whatsapp);
+      return 'https://wa.me/' + (num.startsWith('55') ? num : '55' + num) + '?text=' + encodeURIComponent(mensagem);
+    }
+    function agendaBotao(id, texto) { const b = document.getElementById(id); if (b) b.textContent = texto; }
+
     let bookingHistory = [];
     let selectedService = null;
     let selectedTime = null;
@@ -492,11 +579,10 @@
       document.getElementById('modal-service-meta').textContent = (selectedService.professional || 'Geral') + ' (' + selectedService.duration + ')';
       document.getElementById('modal-service-price').textContent = 'R$ ' + Number(selectedService.price).toFixed(2).replace('.', ',');
 
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      const dateStr = tomorrow.toISOString().split('T')[0];
+      agendaCacheOcupados = {};
+      const dateStr = agendaDataLocal(1);
       document.getElementById('booking-date').value = dateStr;
-      document.getElementById('booking-date').min = new Date().toISOString().split('T')[0];
+      document.getElementById('booking-date').min = agendaDataLocal(0);
 
       populateCancelServiceSelect();
       document.getElementById('cancel-service-select').value = selectedService.id;
@@ -511,9 +597,7 @@
 
     function openCancelModalDirect() {
       populateCancelServiceSelect();
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      document.getElementById('cancel-date').value = tomorrow.toISOString().split('T')[0];
+      document.getElementById('cancel-date').value = agendaDataLocal(1);
       switchModalActionTab('cancel');
       updateCancelFeeCalculation();
       document.getElementById('booking-modal').classList.remove('hidden');
@@ -533,32 +617,45 @@
       const dateVal = document.getElementById('booking-date')?.value || '';
       const profName = selectedService ? (selectedService.professional || 'Geral') : 'Geral';
       const slots = ['08:00', '09:00', '10:00', '11:00', '13:30', '14:30', '15:30', '16:30', '17:30', '18:30'];
+      const remoto = agendaCacheOcupados[dateVal + '|' + profName];
+
+      if (agendaOnlineAtiva() && dateVal && !remoto) {
+        selectedTime = null;
+        container.innerHTML = '<div class="col-span-full text-center py-2 text-[11px] text-slate-400 font-bold">⏳ Verificando horários disponíveis...</div>';
+        toggleBookingButton();
+        agendaAtualizarOcupados(dateVal, profName);
+        return;
+      }
 
       const occupied = bookingHistory
         .filter(b => b.date === dateVal && b.professional === profName && b.status !== 'cancelado')
-        .map(b => b.time);
-
-      const available = slots.filter(h => !occupied.includes(h));
+        .map(b => b.time)
+        .concat(remoto ? remoto.lista : []);
+      const hoje = agendaDataLocal(0);
+      const passados = !dateVal ? [] : (dateVal < hoje ? slots.slice() : (dateVal === hoje ? slots.filter(h => h <= agendaHoraLocal()) : []));
+      const available = slots.filter(h => !occupied.includes(h) && !passados.includes(h));
+      const aviso = (remoto && remoto.falhou) ? '<div class="col-span-full text-center py-1.5 text-[10px] text-amber-400 font-bold">⚠️ Não foi possível consultar a agenda online agora. O estabelecimento vai confirmar o horário.</div>' : '';
 
       if (available.length === 0) {
         selectedTime = null;
-        container.innerHTML = '<div class="col-span-full text-center py-2 text-[11px] text-amber-400 font-bold bg-amber-500/10 rounded-lg border border-amber-500/20">Todos os horários com ' + profName + ' estão ocupados nesta data. Escolha outro dia ou profissional.</div>';
+        container.innerHTML = '<div class="col-span-full text-center py-2 text-[11px] text-amber-400 font-bold bg-amber-500/10 rounded-lg border border-amber-500/20">Todos os horários com ' + profName + ' estão ocupados nesta data. Escolha outro dia ou profissional.</div>' + aviso;
         toggleBookingButton();
         return;
       }
 
-      if (!selectedTime || occupied.includes(selectedTime)) {
+      if (!selectedTime || !available.includes(selectedTime)) {
         selectedTime = available[0];
       }
 
       container.innerHTML = slots.map(h => {
         const isOcc = occupied.includes(h);
-        if (isOcc) {
-          return '<button type="button" disabled class="py-1 text-[11px] font-bold rounded-lg border bg-[#060b14] text-slate-600 border-[#1e293b] line-through cursor-not-allowed opacity-50">' + h + ' (Ocupado)</button>';
+        const isPass = passados.includes(h);
+        if (isOcc || isPass) {
+          return '<button type="button" disabled class="py-1 text-[11px] font-bold rounded-lg border bg-[#060b14] text-slate-600 border-[#1e293b] line-through cursor-not-allowed opacity-50">' + h + (isOcc ? ' (Ocupado)' : ' (Encerrado)') + '</button>';
         }
         const isSel = h === selectedTime;
-        return '<button type="button" onclick="selectTimeSlot(\'' + h + '\', this)" class="client-slot py-1 text-[11px] font-bold rounded-lg border ' + (isSel ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-[#060b14] text-slate-300 border-[#1e293b]') + '">' + h + '</button>';
-      }).join('');
+        return '<button type="button" onclick="selectTimeSlot(&#39;' + h + '&#39;, this)" class="client-slot py-1 text-[11px] font-bold rounded-lg border ' + (isSel ? 'bg-indigo-600 text-white border-indigo-500' : 'bg-[#060b14] text-slate-300 border-[#1e293b]') + '">' + h + '</button>';
+      }).join('') + aviso;
 
       toggleBookingButton();
     }
@@ -576,7 +673,7 @@
       const ok = document.getElementById('booking-agree-policy')?.checked;
       const b = document.getElementById('btn-submit-booking');
       if (b) {
-        if (ok && selectedTime) {
+        if (ok && selectedTime && !agendaEnviando) {
           b.disabled = false;
           b.className = 'w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs py-3 rounded-xl shadow cursor-pointer';
         } else {
@@ -608,12 +705,32 @@
       document.getElementById('cancel-fee-amount').textContent = 'R$ ' + fee.toFixed(2).replace('.', ',');
     }
 
+    function agendaMensagemReserva(booking, nota) {
+      const nl = String.fromCharCode(10);
+      return '*NOVO AGENDAMENTO - ' + store.name + '*' + nl + nl + '✂️ *SERVIÇO:* ' + booking.service + nl + '👤 *PROFISSIONAL:* ' + booking.professional + nl + '📅 *DATA:* ' + booking.date.split('-').reverse().join('/') + nl + '⏰ *HORÁRIO:* ' + booking.time + nl + '👤 *CLIENTE:* ' + booking.customer + ' (' + booking.phone + ')' + (nota ? nl + nl + nota : '');
+    }
+
+    function agendaRegistrarLocal(booking) {
+      bookingHistory.push(booking);
+      saveClientState();
+      sendBookingSaleToSheet(booking);
+      agendaCacheOcupados = {};
+    }
+
     function submitBookingWhatsapp() {
+      if (agendaEnviando || !selectedService || !selectedTime) return;
       const name = document.getElementById('booking-name').value.trim() || 'Cliente';
       const phone = document.getElementById('booking-phone').value.trim();
       const date = document.getElementById('booking-date').value;
+      const telDigitos = agendaSoDigitos(phone);
+      if (!date) { alert('Selecione o dia do agendamento.'); return; }
+      if (telDigitos.length < 10) {
+        alert('Informe seu WhatsApp com DDD para confirmar o agendamento.');
+        document.getElementById('booking-phone').focus();
+        return;
+      }
       const booking = {
-        id: 'bk_' + Date.now(),
+        id: 'bk_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
         date: date,
         time: selectedTime,
         professional: selectedService.professional || 'Geral',
@@ -623,34 +740,106 @@
         price: Number(selectedService.price) || 0,
         status: 'solicitado'
       };
-      bookingHistory.push(booking);
-      saveClientState();
-      sendBookingSaleToSheet(booking);
 
-      const num = (store.whatsapp || '').split('').filter(ch => ch >= '0' && ch <= '9').join('');
-      const nl = String.fromCharCode(10);
-      const message = '*NOVO AGENDAMENTO - ' + store.name + '*' + nl + nl + '✂️ *SERVIÇO:* ' + selectedService.name + nl + '👤 *PROFISSIONAL:* ' + (selectedService.professional || 'Geral') + nl + '📅 *DATA:* ' + date.split('-').reverse().join('/') + nl + '⏰ *HORÁRIO:* ' + selectedTime + nl + '👤 *CLIENTE:* ' + name + ' (' + phone + ')';
-      window.open('https://wa.me/' + (num.startsWith('55') ? num : '55' + num) + '?text=' + encodeURIComponent(message), '_blank');
-      closeBookingModal();
+      if (!agendaOnlineAtiva()) {
+        agendaRegistrarLocal(booking);
+        window.open(agendaLinkWhats(agendaMensagemReserva(booking, '')), '_blank');
+        closeBookingModal();
+        return;
+      }
+
+      agendaEnviando = true;
+      agendaBotao('btn-submit-booking', '⏳ Confirmando horário...');
+      toggleBookingButton();
+      agendaChamar({ acao: 'reservar', data: booking.date, hora: booking.time, prof: booking.professional, servico: booking.service, valor: booking.price, nome: booking.customer, tel: telDigitos, codigo: booking.id }, 15000)
+        .then(function (r) {
+          r = r || {};
+          if (r.status === 'reservado') {
+            agendaRegistrarLocal(booking);
+            closeBookingModal();
+            agendaMostrarConfirmacao('✅ Horário reservado!', booking.service + ' com ' + booking.professional + ' em ' + booking.date.split('-').reverse().join('/') + ' às ' + booking.time + '. Toque no botão abaixo para enviar a confirmação ao estabelecimento.', agendaLinkWhats(agendaMensagemReserva(booking, '')));
+            return;
+          }
+          if (r.status === 'ocupado') {
+            alert('Esse horário acabou de ser reservado por outra pessoa. Escolha outro horário.');
+            delete agendaCacheOcupados[booking.date + '|' + booking.professional];
+            selectedTime = null;
+            generateTimeSlots();
+            return;
+          }
+          alert(r.mensagem || 'Não foi possível reservar esse horário. Tente novamente.');
+        }, function () {
+          agendaRegistrarLocal(booking);
+          closeBookingModal();
+          agendaMostrarConfirmacao('⚠️ Agenda online indisponível', 'Não conseguimos confirmar o horário agora. Envie a solicitação pelo WhatsApp e o estabelecimento confirma se o horário está livre.', agendaLinkWhats(agendaMensagemReserva(booking, '⚠️ Horário NÃO confirmado na agenda online. Favor verificar.')));
+        })
+        .then(null, function (e) { console.error(e); })
+        .then(function () {
+          agendaEnviando = false;
+          agendaBotao('btn-submit-booking', '💬 Confirmar no WhatsApp');
+          toggleBookingButton();
+        });
     }
 
     function submitCancelBookingWhatsapp() {
+      if (agendaEnviando) return;
       const sId = document.getElementById('cancel-service-select').value;
       const s = services.find(x => String(x.id) === String(sId)) || services[0];
       const dVal = document.getElementById('cancel-date').value;
       const tVal = document.getElementById('cancel-time').value;
-
+      const phoneEl = document.getElementById('cancel-phone');
+      const phone = phoneEl ? phoneEl.value.trim() : '';
+      const telDigitos = agendaSoDigitos(phone);
+      if (!s || !dVal || !tVal) { alert('Preencha o procedimento, a data e o horário.'); return; }
+      if (agendaOnlineAtiva() && telDigitos.length < 10) {
+        alert('Informe o WhatsApp usado no agendamento.');
+        if (phoneEl) phoneEl.focus();
+        return;
+      }
+      updateCancelFeeCalculation();
       const profName = s.professional || 'Geral';
       const item = bookingHistory.find(b => b.date === dVal && b.time === tVal && b.professional === profName && b.status !== 'cancelado');
       if (item) {
         item.status = 'cancelado';
         saveClientState();
       }
+      agendaCacheOcupados = {};
 
-      const num = (store.whatsapp || '').replace(/\D/g, '');
-      const msg = '*DESMARQUE - ' + store.name + '*\n\n❌ *SERVIÇO:* ' + s.name + ' (' + profName + ')\n📅 *DATA:* ' + dVal.split('-').reverse().join('/') + ' às ' + tVal + '\n📊 *TAXA:* ' + calculatedCancelFee.percent + '% (R$ ' + calculatedCancelFee.amount.toFixed(2).replace('.', ',') + ')';
-      window.open('https://wa.me/' + (num.startsWith('55') ? num : '55' + num) + '?text=' + encodeURIComponent(msg), '_blank');
-      closeBookingModal();
+      const nl = String.fromCharCode(10);
+      const montarLink = function (nota) {
+        const msg = '*DESMARQUE - ' + store.name + '*' + nl + nl + '❌ *SERVIÇO:* ' + s.name + ' (' + profName + ')' + nl + '📅 *DATA:* ' + dVal.split('-').reverse().join('/') + ' às ' + tVal + nl + '📊 *TAXA:* ' + calculatedCancelFee.percent + '% (R$ ' + calculatedCancelFee.amount.toFixed(2).replace('.', ',') + ')' + (phone ? nl + '📱 *WHATSAPP:* ' + phone : '') + (nota ? nl + nl + nota : '');
+        return agendaLinkWhats(msg);
+      };
+
+      if (!agendaOnlineAtiva()) {
+        window.open(montarLink(''), '_blank');
+        closeBookingModal();
+        return;
+      }
+
+      agendaEnviando = true;
+      agendaBotao('btn-submit-cancel', '⏳ Verificando agendamento...');
+      agendaChamar({ acao: 'cancelar', data: dVal, hora: tVal, prof: profName, tel: telDigitos }, 15000)
+        .then(function (r) {
+          r = r || {};
+          if (r.status === 'cancelado') {
+            closeBookingModal();
+            agendaMostrarConfirmacao('✅ Horário desmarcado', 'O horário foi liberado na agenda. Toque no botão abaixo para avisar o estabelecimento.', montarLink(''));
+          } else if (r.status === 'nao_encontrado') {
+            closeBookingModal();
+            agendaMostrarConfirmacao('⚠️ Agendamento não localizado', 'Não encontramos um agendamento com esse procedimento, data, horário e WhatsApp. Envie a mensagem mesmo assim para o estabelecimento verificar.', montarLink('⚠️ Agendamento não localizado na agenda online.'));
+          } else {
+            alert(r.mensagem || 'Não foi possível desmarcar agora. Tente novamente.');
+          }
+        }, function () {
+          closeBookingModal();
+          agendaMostrarConfirmacao('⚠️ Agenda online indisponível', 'Não conseguimos registrar o cancelamento agora. Envie o aviso pelo WhatsApp para o estabelecimento liberar o horário.', montarLink('⚠️ Cancelamento NÃO registrado na agenda online. Favor liberar o horário.'));
+        })
+        .then(null, function (e) { console.error(e); })
+        .then(function () {
+          agendaEnviando = false;
+          agendaBotao('btn-submit-cancel', '❌ Solicitar Cancelamento');
+        });
     }
 
     // GESTÃO ADMIN NO CLIENTE (5 TOQUES NO LOGO)
@@ -666,12 +855,81 @@
       }
     }
 
+    // ===== SEGURANCA DA SENHA (SHA-256 com salt, sem senha fixa) =====
+    var SENHASEG_K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    function senhaSegRor(x, n) { return (x >>> n) | (x << (32 - n)); }
+    function senhaSegSha256(msg) {
+      var K = SENHASEG_K, l = msg.length;
+      var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      var total = ((l + 9 + 63) >> 6) << 6;
+      var m = new Uint8Array(total); m.set(msg); m[l] = 0x80;
+      var hi = Math.floor(l / 0x20000000), lo = (l << 3) >>> 0;
+      m[total - 8] = (hi >>> 24) & 255; m[total - 7] = (hi >>> 16) & 255; m[total - 6] = (hi >>> 8) & 255; m[total - 5] = hi & 255;
+      m[total - 4] = (lo >>> 24) & 255; m[total - 3] = (lo >>> 16) & 255; m[total - 2] = (lo >>> 8) & 255; m[total - 1] = lo & 255;
+      var W = new Int32Array(64), t, a, b, c, d, e, f, g, h, s0, s1, t1, t2;
+      for (var off = 0; off < total; off += 64) {
+        for (t = 0; t < 16; t++) W[t] = (m[off + t * 4] << 24) | (m[off + t * 4 + 1] << 16) | (m[off + t * 4 + 2] << 8) | m[off + t * 4 + 3];
+        for (t = 16; t < 64; t++) {
+          s0 = senhaSegRor(W[t - 15], 7) ^ senhaSegRor(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+          s1 = senhaSegRor(W[t - 2], 17) ^ senhaSegRor(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+          W[t] = (W[t - 16] + s0 + W[t - 7] + s1) | 0;
+        }
+        a = H[0]; b = H[1]; c = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+        for (t = 0; t < 64; t++) {
+          t1 = (h + (senhaSegRor(e, 6) ^ senhaSegRor(e, 11) ^ senhaSegRor(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + W[t]) | 0;
+          t2 = ((senhaSegRor(a, 2) ^ senhaSegRor(a, 13) ^ senhaSegRor(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+          h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+        H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+      }
+      var out = new Uint8Array(32);
+      for (t = 0; t < 8; t++) { out[t * 4] = (H[t] >>> 24) & 255; out[t * 4 + 1] = (H[t] >>> 16) & 255; out[t * 4 + 2] = (H[t] >>> 8) & 255; out[t * 4 + 3] = H[t] & 255; }
+      return out;
+    }
+    function senhaSegUtf8(str) { return new TextEncoder().encode(String(str)); }
+    function senhaSegHex(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += (bytes[i] < 16 ? '0' : '') + bytes[i].toString(16); return s; }
+    function senhaSegHash(senha, saltHex, iter) {
+      var salt = senhaSegUtf8(saltHex);
+      var hsh = senhaSegSha256(senhaSegUtf8(saltHex + ':' + senha));
+      var buf = new Uint8Array(32 + salt.length);
+      for (var i = 1; i < iter; i++) { buf.set(hsh, 0); buf.set(salt, 32); hsh = senhaSegSha256(buf); }
+      return senhaSegHex(hsh);
+    }
+    function senhaSegConferir(senha, registro) {
+      if (!registro || typeof registro !== 'string') return false;
+      var p = registro.split('$');
+      if (p.length !== 4 || p[0] !== 's1') return false;
+      var iter = parseInt(p[2], 10);
+      if (!(iter > 0 && iter <= 200000)) return false;
+      var calc = senhaSegHash(String(senha || ''), p[1], iter);
+      if (calc.length !== p[3].length) return false;
+      var dif = 0;
+      for (var i = 0; i < calc.length; i++) dif |= calc.charCodeAt(i) ^ p[3].charCodeAt(i);
+      return dif === 0;
+    }
+    var senhaSegFalhas = 0, senhaSegBloqueioAte = 0;
+    function senhaSegBloqueado() {
+      var resta = Math.ceil((senhaSegBloqueioAte - Date.now()) / 1000);
+      if (resta > 0) { alert('Muitas tentativas incorretas. Aguarde ' + resta + ' segundos e tente novamente.'); return true; }
+      return false;
+    }
+    function senhaSegRegistrarFalha() {
+      senhaSegFalhas++;
+      if (senhaSegFalhas >= 5) { senhaSegFalhas = 0; senhaSegBloqueioAte = Date.now() + 60000; }
+    }
+    // ===== FIM SEGURANCA DA SENHA =====
+    const ADMIN_PASS_HASH = store.adminPassHash || '';
     function verifyClientAdminPass() {
+      if (senhaSegBloqueado()) return;
       const pass = document.getElementById('client-admin-pass-input').value.trim();
-      if (pass === '1234' || pass === 'admin') {
+      if (!ADMIN_PASS_HASH) { alert('Painel do gestor sem senha configurada. Fale com o responsável pelo sistema.'); return; }
+      if (senhaSegConferir(pass, ADMIN_PASS_HASH)) {
+        senhaSegFalhas = 0;
         document.getElementById('client-password-modal').classList.add('hidden');
         openClientAdminModal();
       } else {
+        senhaSegRegistrarFalha();
         alert('Senha incorreta! Digite a senha de administrador.');
         document.getElementById('client-admin-pass-input').value = '';
         document.getElementById('client-admin-pass-input').focus();
